@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오니에요</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: honeydew;
+    color: darkslategrey;
+}
+
+.container {
+    max-width: 480px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border: 2px solid lightgreen;
+    border-radius: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: seagreen;
+    margin-bottom: 8px;
+}
+
+h2 {
+    color: seagreen;
+    font-size: 20px;
+}
+
+.subtitle {
+    text-align: center;
+    color: darkseagreen;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.main-photo {
+    width: 80%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 22px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.tabs button {
+    flex: 1;
+    padding: 12px 5px;
+    border: none;
+    border-radius: 12px;
+    background: honeydew;
+    color: seagreen;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    background: seagreen;
+    color: white;
+}
+
+.panel {
+    display: none;
+}
+
+.panel.show {
+    display: block;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid darkseagreen;
+    border-radius: 10px;
+    font-size: 14px;
+    background: white;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid lightgreen;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: seagreen;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.main-btn:hover {
+    background: darkgreen;
+}
+
+.result-box {
+    display: none;
+    margin-top: 20px;
+    padding: 17px;
+    background: honeydew;
+    border-radius: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.admin-item {
+    background: white;
+    border: 1px solid lightgreen;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.admin-item button {
+    margin-top: 8px;
+    margin-right: 5px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.accept-btn {
+    background: lightgreen;
+    color: darkgreen;
+}
+
+.reject-btn, .delete-btn {
+    background: mistyrose;
+    color: firebrick;
+}
+
+.status {
+    color: seagreen;
+    font-weight: bold;
+}
+
+.clover {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid lightgreen;
+    margin: 20px 0;
+}
+
+@media (max-width: 400px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    .main-photo {
+        height: 320px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>데이트를 신청하세요</h1>
+    <img src="photo.jpg" class="main-photo" alt="데이트 사진">
+    <div class="tabs">
+        <button class="active" onclick="showPage('apply', this)">데이트 신청</button>
+        <button onclick="showPage('check', this)">신청 확인</button>
+    </div>
+    <div id="apply" class="panel show">
+
+        <h2>♡ 데이트 신청하기</h2>
+
+        <form id="applyForm">
+
+            <label>이름</label>
+            <input type="text" id="name" placeholder="이름을 입력해 주세요" required>
+
+            <label>데이트 날짜</label>
+            <input type="date" id="date" required>
+            <label>데이트 장소</label>
+            <select id="place" onchange="checkPlace()" required>
+                <option value="">장소를 선택해 주세요 </option>
+                <option value="서울">서울</option>
+                <option value="창원">창원</option>
+                <option value="대구">대구</option>
+                <option value="도쿄">도쿄</option>
+                <option value="뉴욕">뉴욕</option>
+                <option value="마드리드">마드리드</option>
+                <option value="기타">기타</option>
+            </select>
+            <input type="text" id="customPlace" class="hidden" placeholder="장소를 직접 입력해 줘">
+
+            <label>먹고 싶은 메뉴</label>
+            <select id="menu" onchange="checkMenu()" required>
+                <option value="">메뉴를 선택해 주세요</option>
+                <option value="마라탕">마라탕</option>
+                <option value="떡볶이">떡볶이</option>
+                <option value="파스타">파스타</option>
+                <option value="피자">피자</option>
+                <option value="국밥">국밥</option>
+                <option value="기타">기타</option>
+            </select>
+            <input type="text" id="customMenu" class="hidden" placeholder="메뉴를 직접 입력해 줘">
+            <label>하고 싶은 말</label>
+            <textarea id="message" placeholder="하고 싶은 말을 적어 주세요!"></textarea>
+
+            <button type="submit" class="main-btn">데이트 신청하기 ♡</button>
+        </form>
+        <div id="completeBox" class="result-box"></div>
+    </div>
+
+    <div id="check" class="panel">
+
+        <h2> 신청 확인하기</h2>
+        <p>코드를 입력해 주세요.</p>
+        <label>신청 코드</label>
+        <input type="text" id="checkCode" placeholder="예: 23">
+        <button class="main-btn" onclick="checkApplication()">신청 확인하기</button>
+        <div id="checkResult" class="result-box"></div>
+    </div>
+
+    <div class="clover" onclick="openAdmin()">🍀</div>
+
+    <div id="adminLogin" class="panel">
+        <hr>
+        <h2>관리자 로그인</h2>
+        <label>비밀번호</label>
+        <input type="password" id="adminPassword" placeholder="비밀번호 입력">
+        <button class="main-btn" onclick="loginAdmin()">로그인</button>
+    </div>
+
+    <div id="adminPage" class="panel">
+
+        <hr>
+        <h2>🍀 관리자 페이지</h2>
+        <div class="tabs">
+            <button onclick="showAdminSection('applications')">신청 관리</button>
+            <button onclick="showAdminSection('calendar')">일정 관리</button>
+        </div>
+        <div id="adminApplications">
+
+            <h2>데이트 신청 목록</h2>
+            <div id="applicationList"></div>
+        </div>
+
+        <div id="adminCalendar" class="hidden">
+
+            <h2>일정 추가하기</h2>
+            <label>날짜</label>
+            <input type="date" id="eventDate">
+            <label>일정 이름</label>
+            <input type="text" id="eventName" placeholder="예: 서울 데이트">
+            <button class="main-btn" onclick="addEvent()">일정 추가하기</button>
+           <hr>
+            <h2>등록된 일정</h2>
+            <div id="calendarList"></div>
+
+        </div>
+
+        <button class="main-btn" onclick="logoutAdmin()">로그아웃</button>
+
+    </div>
+
+</div>
+
+<script>
+
+var applications = JSON.parse(localStorage.getItem("applications") || "[]");
+var events = JSON.parse(localStorage.getItem("events") || "[]");
+
+function saveData() {
+    localStorage.setItem("applications", JSON.stringify(applications));
+    localStorage.setItem("events", JSON.stringify(events));
+}
+
+function showPage(page, button) {
+    var panels = document.getElementsByClassName("panel");
+
+    for (var i = 0; i < panels.length; i++) {
+        panels[i].classList.remove("show");
+    }
+
+    document.getElementById(page).classList.add("show");
+
+    var buttons = document.querySelectorAll(".tabs button");
+
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+    }
+
+    if (button) {
+        button.classList.add("active");
+    }
+}
+
+function checkPlace() {
+    var place = document.getElementById("place").value;
+    var input = document.getElementById("customPlace");
+
+    if (place == "기타") {
+        input.classList.remove("hidden");
+        input.required = true;
+    } else {
+        input.classList.add("hidden");
+        input.required = false;
+        input.value = "";
+    }
+}
+
+function checkMenu() {
+    var menu = document.getElementById("menu").value;
+    var input = document.getElementById("customMenu");
+
+    if (menu == "기타") {
+        input.classList.remove("hidden");
+        input.required = true;
+    } else {
+        input.classList.add("hidden");
+        input.required = false;
+        input.value = "";
+    }
+}
+
+function createCode() {
+    return String(Math.floor(10 + Math.random() * 90));
+}
+
+document.getElementById("applyForm").onsubmit = function(event) {
+    event.preventDefault();
+
+    var name = document.getElementById("name").value;
+    var date = document.getElementById("date").value;
+    var place = document.getElementById("place").value;
+    var menu = document.getElementById("menu").value;
+    var message = document.getElementById("message").value;
+
+    if (place == "기타") {
+        place = document.getElementById("customPlace").value;
+    }
+
+    if (menu == "기타") {
+        menu = document.getElementById("customMenu").value;
+    }
+
+    if (place == "" || menu == "") {
+        alert("장소와 메뉴를 입력해 줘!");
+        return;
+    }
+
+    var code = createCode();
+
+    var sameCode = true;
+
+    while (sameCode) {
+        sameCode = false;
+
+        for (var i = 0; i < applications.length; i++) {
+            if (applications[i].code == code) {
+                sameCode = true;
+                code = createCode();
+            }
+        }
+    }
+
+    var application = {
+        code: code,
+        name: name,
+        date: date,
+        place: place,
+        menu: menu,
+        message: message,
+        status: "확인 대기",
+        reply: ""
+    };
+
+    applications.push(application);
+    saveData();
+
+    var box = document.getElementById("completeBox");
+
+    box.style.display = "block";
+    box.innerHTML =
+        "<h3>신청 완료! ♡</h3>" +
+        "<p>데이트 신청이 접수되었어요.</p>" +
+        "<h2>신청 확인 코드: " + code + "</h2>";
+
+    document.getElementById("applyForm").reset();
+
+    document.getElementById("customPlace").classList.add("hidden");
+    document.getElementById("customMenu").classList.add("hidden");
+};
+
+function escapeText(text) {
+    text = String(text);
+    text = text.replace(/&/g, "&amp;");
+    text = text.replace(/</g, "&lt;");
+    text = text.replace(/>/g, "&gt;");
+    text = text.replace(/"/g, "&quot;");
+    text = text.replace(/'/g, "&#39;");
+    return text;
+}
+
+function checkApplication() {
+    var code = document.getElementById("checkCode").value;
+    var box = document.getElementById("checkResult");
+    var found = false;
+
+    box.style.display = "block";
+
+    for (var i = 0; i < applications.length; i++) {
+        if (applications[i].code.toUpperCase() == code.toUpperCase()) {
+
+            var app = applications[i];
+
+            box.innerHTML =
+                "<h3>데이트 신청 정보 ♡</h3>" +
+                "<p><b>이름:</b> " + escapeText(app.name) + "</p>" +
+                "<p><b>날짜:</b> " + escapeText(app.date) + "</p>" +
+                "<p><b>장소:</b> " + escapeText(app.place) + "</p>" +
+                "<p><b>메뉴:</b> " + escapeText(app.menu) + "</p>" +
+                "<p><b>하고 싶은 말:</b> " + escapeText(app.message || "없음") + "</p>" +
+                "<hr>" +
+                "<p><b>신청 상태:</b> <span class='status'>" + escapeText(app.status) + "</span></p>" +
+                "<p><b>관리자 답변:</b> " + escapeText(app.reply || "아직 답변이 없어.") + "</p>";
+
+            found = true;
+            break;
+        }
+    }
+
+    if (found == false) {
+        box.innerHTML = "<p>신청 정보를 찾을 수 없습니다.</p>";
+    }
+}
+
+function openAdmin() {
+    document.getElementById("adminLogin").classList.toggle("show");
+}
+
+function loginAdmin() {
+    var password = document.getElementById("adminPassword").value;
+
+    if (password == "1110") {
+        document.getElementById("adminLogin").classList.remove("show");
+        document.getElementById("adminPage").classList.add("show");
+        showApplications();
+    } else {
+        alert("비밀번호가 틀렸어!");
+    }
+}
+
+function showAdminSection(section) {
+    document.getElementById("adminApplications").classList.add("hidden");
+    document.getElementById("adminCalendar").classList.add("hidden");
+
+    if (section == "applications") {
+        document.getElementById("adminApplications").classList.remove("hidden");
+        showApplications();
+    } else {
+        document.getElementById("adminCalendar").classList.remove("hidden");
+        showCalendar();
+    }
+}
+
+function showApplications() {
+    var list = document.getElementById("applicationList");
+
+    if (applications.length == 0) {
+        list.innerHTML = "<p>아직 신청이 없어.</p>";
+        return;
+    }
+
+    list.innerHTML = "";
+
+    for (var i = 0; i < applications.length; i++) {
+        var app = applications[i];
+
+        var html =
+            "<div class='admin-item'>" +
+            "<h3>" + escapeText(app.name) + "의 데이트 신청</h3>" +
+            "<p><b>신청 코드:</b> " + escapeText(app.code) + "</p>" +
+            "<p><b>날짜:</b> " + escapeText(app.date) + "</p>" +
+            "<p><b>장소:</b> " + escapeText(app.place) + "</p>" +
+            "<p><b>메뉴:</b> " + escapeText(app.menu) + "</p>" +
+            "<p><b>한마디:</b> " + escapeText(app.message || "없음") + "</p>" +
+            "<p><b>현재 상태:</b> " + escapeText(app.status) + "</p>" +
+            "<label>답변 작성</label>" +
+            "<input type='text' id='reply" + i + "' value='" + escapeText(app.reply || "") + "'>" +
+            "<button class='accept-btn' onclick='changeStatus(" + i + ", \"수락\")'>수락</button>" +
+            "<button class='reject-btn' onclick='changeStatus(" + i + ", \"거절\")'>거절</button>" +
+            "<button class='delete-btn' onclick='deleteApplication(" + i + ")'>삭제</button>" +
+            "</div>";
+
+        list.innerHTML = list.innerHTML + html;
+    }
+}
+
+function changeStatus(index, status) {
+    applications[index].status = status;
+    applications[index].reply = document.getElementById("reply" + index).value;
+
+    saveData();
+    alert("신청 상태가 변경되었어!");
+    showApplications();
+}
+
+function deleteApplication(index) {
+    if (confirm("이 신청을 삭제할까?")) {
+        applications.splice(index, 1);
+        saveData();
+        showApplications();
+    }
+}
+
+function addEvent() {
+    var date = document.getElementById("eventDate").value;
+    var name = document.getElementById("eventName").value;
+
+    if (date == "" || name == "") {
+        alert("날짜와 일정 이름을 입력해 줘!");
+        return;
+    }
+
+    var newEvent = {
+        date: date,
+        name: name
+    };
+
+    events.push(newEvent);
+    saveData();
+
+    document.getElementById("eventDate").value = "";
+    document.getElementById("eventName").value = "";
+
+    alert("일정이 추가되었어!");
+    showCalendar();
+}
+
+function showCalendar() {
+    var list = document.getElementById("calendarList");
+
+    if (events.length == 0) {
+        list.innerHTML = "<p>등록된 일정이 없어.</p>";
+        return;
+    }
+
+    list.innerHTML = "";
+
+    for (var i = 0; i < events.length; i++) {
+        var html =
+            "<div class='admin-item'>" +
+            "<p><b>" + escapeText(events[i].date) + "</b></p>" +
+            "<p>" + escapeText(events[i].name) + "</p>" +
+            "<button class='delete-btn' onclick='deleteEvent(" + i + ")'>일정 삭제</button>" +
+            "</div>";
+
+        list.innerHTML = list.innerHTML + html;
+    }
+}
+
+function deleteEvent(index) {
+    if (confirm("이 일정을 삭제할까?")) {
+        events.splice(index, 1);
+        saveData();
+        showCalendar();
+    }
+}
+
+function logoutAdmin() {
+    document.getElementById("adminPage").classList.remove("show");
+    document.getElementById("adminPassword").value = "";
+    alert("로그아웃되었어!");
+}
+
+function getToday() {
+    var today = new Date();
+    var year = today.getFullYear();
+    var month = today.getMonth() + 1;
+    var day = today.getDate();
+
+    if (month < 10) {
+        month = "0" + month;
+    }
+
+    if (day < 10) {
+        day = "0" + day;
+    }
+
+    return year + "-" + month + "-" + day;
+}
+
+document.getElementById("date").min = getToday();
+document.getElementById("eventDate").min = getToday();
+
+</script>
+
+</body>
+</html>
